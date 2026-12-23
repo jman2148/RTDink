@@ -38,7 +38,11 @@ namespace ModernHUD
 	bool Enabled()
 	{
 		static int s_classic = -1;
-		if (s_classic == -1) s_classic = GetApp()->DoesCommandLineParmExist("-classichud") ? 1 : 0;
+		if (s_classic == -1)
+		{
+			s_classic = GetApp()->DoesCommandLineParmExist("-classichud") ? 1 : 0;
+			LogMsg("HUD: %s", s_classic ? "classic" : "modern");
+		}
 		return !s_classic && g_dglo.m_dmodGamePathWithDir.empty();
 	}
 
