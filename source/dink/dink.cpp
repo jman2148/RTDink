@@ -17611,6 +17611,8 @@ int DepthSortSprites()
 	return max_s;
 }
 
+#include "ModernHUD.inl"
+
 void updateFrame()
 {
 
@@ -17618,6 +17620,7 @@ void updateFrame()
 
 	if (!lpDDSBack || g_dglo.m_curLoadState != FINISHED_LOADING) return;
 	bool bRenderDinkText = true;
+	ModernHUD::UpdateView();
 	g_dinkFadeAlpha = 0;
 	if (g_dglos.bFadedDown) g_dinkFadeAlpha = 1;
 
@@ -17864,6 +17867,8 @@ void updateFrame()
 	}
 
 flip:
+
+	ModernHUD::Draw();
 
 	if (g_dinkFadeAlpha *255 > 1)
 	{

@@ -116,7 +116,9 @@ private:
 	void SaveAllData();
 	void OnPreEnterBackground(VariantList *pVList);
 	void OniCadeDisconnected(GamepadProvider *pProvider);
+public:
 	bool DoesCommandLineParmExist(string parm);
+private:
 	float m_version;
 	string m_versionString;
 	int m_build;
