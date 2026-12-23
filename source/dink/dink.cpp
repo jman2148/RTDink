@@ -14980,6 +14980,9 @@ bool DinkLoadPlayerScript(const string fileName)
 	return false;
 }
 
+#include "ModernHUD.inl"
+#include "ModernFX.inl"
+
 void human_brain(int h)
 {
     int diag;
@@ -15308,6 +15311,7 @@ shootm:
         if (sjoy.up) diag++;
 
         //*********************************PROCESS MOVEMENT                         
+        if (ModernFX::Walk(h)) goto walked;
 
         if (diag == 1)
         {
@@ -15373,6 +15377,7 @@ shootm:
 
         }
 
+walked:
         bad = false;
         if (sjoy.right) bad = true;    
         if (sjoy.left) bad = true;    
@@ -17611,8 +17616,6 @@ int DepthSortSprites()
 	return max_s;
 }
 
-#include "ModernHUD.inl"
-
 void updateFrame()
 {
 
@@ -17776,6 +17779,7 @@ void updateFrame()
 	}
 
 	g_dglo.m_bgSpriteMan.Render(lpDDSBack); //blit sprites that have been shoved into the bg, too slow to actually add them, so we fake it until the screen is rebuilt
+	ModernFX::DrawGroundDetail();
 
 	if (!g_bTransitionActive)
 	{
@@ -17797,6 +17801,7 @@ void updateFrame()
 	}          
 	
 
+	ModernFX::DrawLighting();
 	EndProcessTransition(); 
 
 	

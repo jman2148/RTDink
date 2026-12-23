@@ -927,8 +927,8 @@ bool App::Init()
 #elif defined(PLATFORM_OSX)
 {
 	// macOS video settings — read saved resolution and fullscreen preference
-	int videox = GetApp()->GetVarWithDefault("video_x", uint32(1024))->GetUINT32();
-	int videoy = GetApp()->GetVarWithDefault("video_y", uint32(768))->GetUINT32();
+	int videox = GetApp()->GetVarWithDefault("video_x", uint32(1200))->GetUINT32();
+	int videoy = GetApp()->GetVarWithDefault("video_y", uint32(800))->GetUINT32();
 	int fullscreen = GetApp()->GetVarWithDefault("fullscreen", uint32(0))->GetUINT32();
 
 	if (DoesCommandLineParmExist("-fullscreen"))
